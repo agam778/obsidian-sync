@@ -1,0 +1,125 @@
+
+
+#include <stdio.h>
+
+int isprime(int n)
+{
+    for(int i=2;i<=n/2;i++)
+        if(n%i==0)return 0;
+    return 1;
+    
+}
+int main()
+{
+    //printf("%4d",isprime(6));
+    int c=0,i=2;
+           while(c<10){
+                    if(isprime(i))
+                            { c++;
+                              printf("%4d",i);
+                              i++;
+                            }
+               else 
+                        i++;
+                    }
+    return 0;
+}
+
+
+...........................................
+#include <stdio.h>
+int gcd(int a,int b)
+{
+	if(b!=0)
+	gcd(b,a%b);
+	else 
+	return a; 
+}
+...........................................
+int gcd(int a,int b)
+{int r;
+	while(b!=0)
+        {
+           r=a%b;
+            a=b;
+            b=r;     
+        }
+ return a;
+}
+--------------------------------------------
+int main()
+{int r;
+    for(int i=2;i<100;i++)
+    {   
+        r=isprime(i);
+        if(r==1)printf("%4d",i);
+
+ }
+ return 0;
+}
+...............................................
+#include <stdio.h>
+void draw_line(int l);
+int sum(int a,int b);
+int check_EO(int n);
+
+int main()
+{ 
+    int a=4,b=67;
+    int r=sum(a,b);
+    draw_line(20);
+    printf("%d",r);
+    draw_line(20);
+    
+    draw_line(20);
+    r=check_EO(a);
+    if(r==0)printf("EVEN");
+    else
+    printf("ODD");
+
+    draw_line(20);
+    
+    return 0;
+}
+void draw_line(int l)
+{
+    printf("\n");
+        for(int i=1;i<=l;i++)printf("-");
+  printf("\n"); 
+}
+int sum(int a,int b)
+{
+    int x=a+b;return x;
+}
+int check_EO(int n)
+{
+if(n%2==0)return 0;
+    else
+   return 1;
+    
+}
+
+
+
+
+======================================END
+#include <stdio.h>
+char grade(int marks){
+    if(marks>=24)return 'A';
+    else
+    if(marks>20)return 'B';
+    else
+    if(marks>15)return 'c';
+    else
+    if(marks>10)return 'd';
+    else 
+    return 'F';
+}
+
+int main()
+{ 
+    int marks=27;
+    char r=grade(marks);
+    printf("%c",r);
+    return 0;
+}
